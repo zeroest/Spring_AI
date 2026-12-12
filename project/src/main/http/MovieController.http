@@ -1,0 +1,13 @@
+### one
+GET {{host}}/api/movies/one
+    ?title=그래비티
+
+### by-director
+GET {{host}}/api/movies/by-director
+    ?director=Alfonso Cuarón&count=5
+
+### raw-json-trap
+GET {{host}}/api/movies/raw-json-trap
+
+### raw-json-fixed
+GET {{host}}/api/movies/raw-json-fixed
