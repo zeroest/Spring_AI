@@ -1,0 +1,7 @@
+### askQuestion
+POST {{host}}/ask
+Content-Type: application/json
+
+{
+  "qeustion": "hi"
+}
