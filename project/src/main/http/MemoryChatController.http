@@ -1,0 +1,19 @@
+### chat first call
+POST {{host}}/api/chat/zero
+Content-Type: application/json
+
+{
+  "message": "내 이름은 zero야"
+}
+
+### chat second call
+POST {{host}}/api/chat/zero
+Content-Type: application/json
+
+{
+  "message": "내 이름이 뭐야"
+}
+
+### stream
+GET {{host}}/api/chat/zero/stream
+     ?message=내이름이 뭐라고?
