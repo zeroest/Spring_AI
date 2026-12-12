@@ -1,0 +1,10 @@
+### ask
+GET {{host}}/api/ai/ask
+    ?question=최신 Spring AI의 특징을 간략하게 요약해줘
+
+### stream
+GET {{host}}/api/ai/stream
+    ?question=최신 Spring AI의 특징을 간략하게 요약해줘
+Content-Type: text/event-stream
+Accept: text/event-stream;charset=UTF-8
+Accept-Charset: UTF-8
