@@ -1,3 +1,8 @@
 spring:
   application:
     name: project
+  ai:
+    openai:
+      api-key: ${OPEN_AI_KEY}
+      chat:
+        model: gpt-4o-mini
