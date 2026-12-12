@@ -1,4 +1,4 @@
-package me.zeroest.spring_ai.controller;
+package me.zeroest.spring_ai.ch3.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.MediaType;

@@ -1,8 +1,8 @@
-package me.zeroest.spring_ai.service;
+package me.zeroest.spring_ai.ch3.service;
 
 import lombok.extern.slf4j.Slf4j;
-import me.zeroest.spring_ai.model.Answer;
-import me.zeroest.spring_ai.model.Question;
+import me.zeroest.spring_ai.ch3.model.Answer;
+import me.zeroest.spring_ai.ch3.model.Question;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;

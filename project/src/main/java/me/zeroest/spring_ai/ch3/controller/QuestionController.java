@@ -1,8 +1,8 @@
-package me.zeroest.spring_ai.controller;
+package me.zeroest.spring_ai.ch3.controller;
 
-import me.zeroest.spring_ai.model.Answer;
-import me.zeroest.spring_ai.model.Question;
-import me.zeroest.spring_ai.service.LlmService;
+import me.zeroest.spring_ai.ch3.model.Answer;
+import me.zeroest.spring_ai.ch3.model.Question;
+import me.zeroest.spring_ai.ch3.service.LlmService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
