@@ -2,6 +2,7 @@ package me.zeroest.spring_ai.ch4.service;
 
 
 import me.zeroest.spring_ai.ch4.model.Movie;
+import me.zeroest.spring_ai.ch4.model.ReviewAnalysis;
 
 import java.util.List;
 
@@ -15,10 +16,12 @@ public interface MovieService {
 
     String askRawJsonFixed(String title);
 
-    String describeFormat();
+    String describeFormatMovie();
 
-//    ReviewAnalysis analyzeReviewWithLlm(String review);
-//
-//    ReviewAnalysis analyzeReviewWithJev(String review);
+    String describeFormatReviewAnalysis();
+
+    ReviewAnalysis analyzeReviewWithLlm(String review);
+
+    ReviewAnalysis analyzeReviewWithJev(String review);
 
 }

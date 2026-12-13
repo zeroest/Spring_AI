@@ -11,3 +11,25 @@ GET {{host}}/api/movies/raw-json-trap
 
 ### raw-json-fixed
 GET {{host}}/api/movies/raw-json-fixed
+
+### format movie
+GET {{host}}/api/movies/format/movie
+
+### format reviewAnanlysis
+GET {{host}}/api/movies/format/reviewAnanlysis
+
+### reviewLlm
+POST {{host}}/api/movies/review/llm
+Content-Type: application/json
+
+{
+  "review": "마지막 반전에서 범인이 사실 주인공의 형이었다는 게 밝혀질 때 소름이 돋았다. 두시간 내내 긴장을 놓을 수 없었던 최고의 스릴러"
+}
+
+### reviewJev
+POST {{host}}/api/movies/review/jev
+Content-Type: application/json
+
+{
+  "review": "마지막 반전에서 범인이 사실 주인공의 형이었다는 게 밝혀질 때 소름이 돋았다. 두시간 내내 긴장을 놓을 수 없었던 최고의 스릴러"
+}
