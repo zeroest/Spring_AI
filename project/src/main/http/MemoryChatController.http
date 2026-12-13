@@ -14,6 +14,14 @@ Content-Type: application/json
   "message": "내 이름이 뭐야"
 }
 
+### chat clear
+POST {{host}}/api/chat/zero
+Content-Type: application/json
+
+{
+  "message": "대화 기록 초기화 해줘"
+}
+
 ### stream
 GET {{host}}/api/chat/zero/stream
      ?message=내이름이 뭐라고?
