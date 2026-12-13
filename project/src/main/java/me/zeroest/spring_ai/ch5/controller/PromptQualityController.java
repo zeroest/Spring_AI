@@ -28,14 +28,14 @@ public class PromptQualityController {
     @GetMapping("/role/separated")
     public Map<String, String> roleSeparated(
             @RequestParam(defaultValue = "@Transactional의 전파 속성을 설명해 주세요") String question) {
-        return null;
+        return Map.of("question", question, "answer", service.roleSeparated(question));
     }
 
     /** 안티패턴 비교: 사용자 입력을 system에 섞는 경우 */
     @GetMapping("/role/anti-pattern")
     public BeforeAfterResponse antiPattern(
             @RequestParam(defaultValue = "@Transactional의 전파 속성을 설명해 주세요") String question) {
-        return null;
+        return service.roleSeparationAntiPattern(question);
     }
 
     /** 4요소(역할·형식·제약·톤) 고객센터 봇 */
