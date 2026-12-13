@@ -1,0 +1,3 @@
+### summary
+GET {{host}}/api/s05/quality/summary
+Content-Type: application/json

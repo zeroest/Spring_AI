@@ -8,7 +8,7 @@ spring:
         # 품질·비용 티어 선택
         model: gpt-4o-mini
         # 0=일관·결정적, 1이상=창의·다양
-        temperature: 0.7
+        temperature: 0.3
         # 응답 길이·비용 상한
         max-tokens: 500
 
@@ -17,3 +17,7 @@ jev:
   api-key: ${TYPESAFE_KEY}
   base-url: https://api.typesafe.ai
   model: jev-1.13.0
+
+logging:
+  level:
+    me.zeroest.spring_ai: DEBUG
