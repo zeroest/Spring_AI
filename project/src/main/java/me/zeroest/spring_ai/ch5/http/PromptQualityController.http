@@ -7,3 +7,9 @@ GET {{host}}/api/s05/role/separated
 
 ### roleSeparationAntiPattern
 GET {{host}}/api/s05/role/anti-pattern
+
+### customerCenter
+GET {{host}}/api/s05/system-prompt/customer-center
+
+### outOfPolicy
+GET {{host}}/api/s05/system-prompt/out-of-policy

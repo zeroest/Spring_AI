@@ -2,9 +2,12 @@ package me.zeroest.spring_ai.ch5.service;
 
 import me.zeroest.spring_ai.ch5.model.BeforeAfterResponse;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
 
 /**
  * 프롬프트가 품질을 결정 / 역할 구조 / 좋은 System Prompt의 4요소.
@@ -105,6 +108,10 @@ public class PromptQualityService {
      * 고객센터 봇 예시를 외부 파일(system-customer-center.st)에서 읽어 {company}만 바인딩한다.
      */
     public String customerCenterBot(String company, String question) {
-        return null;
+        PromptTemplate promptTemplate = new PromptTemplate(customerCenterResource);
+
+        String systemText = promptTemplate.render(Map.of("company", company));
+
+        return runner.systemAndUser(systemText, question);
     }
 }
