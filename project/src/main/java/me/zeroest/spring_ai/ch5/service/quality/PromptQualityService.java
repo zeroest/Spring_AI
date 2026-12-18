@@ -1,6 +1,7 @@
-package me.zeroest.spring_ai.ch5.service;
+package me.zeroest.spring_ai.ch5.service.quality;
 
 import me.zeroest.spring_ai.ch5.model.BeforeAfterResponse;
+import me.zeroest.spring_ai.ch5.service.PromptRunner;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Value;

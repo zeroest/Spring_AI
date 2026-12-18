@@ -1,7 +1,7 @@
 package me.zeroest.spring_ai.ch5.controller;
 
 import me.zeroest.spring_ai.ch5.model.BeforeAfterResponse;
-import me.zeroest.spring_ai.ch5.service.PromptQualityService;
+import me.zeroest.spring_ai.ch5.service.quality.PromptQualityService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;

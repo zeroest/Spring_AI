@@ -1,6 +1,8 @@
 
 # Prompt Engineering
 
+[soyeonnan - Spring AI 프롬프트 엔지니어링](https://velog.io/@soyeonnan/Spring-AI-프롬프트-엔지니어링)
+
 **프롬프트 체계화**
 
 System 프롬프트와 Template으로 프롬프트를 코드처럼 버전 관리

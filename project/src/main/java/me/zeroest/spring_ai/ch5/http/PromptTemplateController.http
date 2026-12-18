@@ -1,0 +1,17 @@
+### travelConcat
+GET {{host}}/api/s05/template/travel/concat
+
+### travel
+GET {{host}}/api/s05/template/travel
+
+### travelCustom
+GET {{host}}/api/s05/template/travel/custom
+
+### promptFile
+GET {{host}}/api/s05/template/prompt-file
+
+### chatRaw
+GET {{host}}/api/s05/template/chat/raw
+
+### chat
+GET {{host}}/api/s05/template/chat
