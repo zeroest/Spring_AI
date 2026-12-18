@@ -11,3 +11,15 @@ GET http://localhost:8080/api/s05/technique/shot/compare
 
 ### 애매한 리뷰로 실험 (경계 사례)
 GET http://localhost:8080/api/s05/technique/shot/compare?review=배송은 빨랐지만 제품은 그저 그래요
+
+### ── S12. Chain-of-Thought ─────────────────────────────────
+
+### CoT 유/무 비교 (조건 3개 이상이 얽힌 판단)
+GET http://localhost:8080/api/s05/technique/cot/compare
+
+
+### ── S13. 기법 선택 치트시트 ───────────────────────────────
+
+### 증상 → 처방 → 해당 실습 엔드포인트
+GET http://localhost:8080/api/s05/technique/cheatsheet
+
