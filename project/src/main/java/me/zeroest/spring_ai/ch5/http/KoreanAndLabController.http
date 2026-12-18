@@ -1,0 +1,22 @@
+
+### ── S16. 한국어 Prompt 전략 ───────────────────────────────
+
+### 언어 조합 A/B — 한국어 지시 vs 영어 지시 + "한국어로 답변"
+GET http://localhost:8080/api/s05/korean/ab-test
+
+### 시스템 프롬프트 다이어트 — 프롬프트 토큰 수 비교
+GET http://localhost:8080/api/s05/korean/system-diet
+
+### 출력 언어 명시 유무
+GET http://localhost:8080/api/s05/korean/output-language
+
+
+### ── S17. 실습 — 같은 과제, 4개의 Prompt ───────────────────
+### ⚠️ 4버전 × 3회 = 12회 호출
+GET http://localhost:8080/api/s05/lab/prompt-versions?runs=3
+
+### 호출 절약 버전 (각 1회)
+GET http://localhost:8080/api/s05/lab/prompt-versions?runs=1
+
+### 💡 미션: ① 형식 일관성 ② 핵심 포착 ③ 분량 준수 세 기준으로 비교표 작성
+###         (lengths 필드로 분량 편차를 바로 확인할 수 있습니다)
