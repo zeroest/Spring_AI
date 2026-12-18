@@ -1,0 +1,13 @@
+### ── S10 · S11. Zero-shot vs Few-shot ──────────────────────
+
+### ① Zero-shot 먼저 — 장황한 응답 확인
+GET http://localhost:8080/api/s05/technique/zero-shot
+
+### ② Few-shot — 한 단어 출력으로 수렴
+GET http://localhost:8080/api/s05/technique/few-shot
+
+### ③ 나란히 비교
+GET http://localhost:8080/api/s05/technique/shot/compare
+
+### 애매한 리뷰로 실험 (경계 사례)
+GET http://localhost:8080/api/s05/technique/shot/compare?review=배송은 빨랐지만 제품은 그저 그래요
