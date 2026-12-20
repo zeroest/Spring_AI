@@ -23,13 +23,18 @@ ext {
 }
 
 dependencies {
+	// Spring Boot
+	implementation 'org.springframework.boot:spring-boot-starter'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	// Spring AI OpenAI - Chat / Embedding
 	implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+	// Spring AI Vector Store API / SimpleVectorStore
+	implementation 'org.springframework.ai:spring-ai-vector-store'
 
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
 
-//	Test
+	// Test
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 
 	testCompileOnly 'org.projectlombok:lombok'
@@ -40,6 +45,7 @@ dependencies {
 
 dependencyManagement {
 	imports {
+		// Spring AI BOM
 		mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
 	}
 }

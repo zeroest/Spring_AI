@@ -11,6 +11,9 @@ spring:
         temperature: 0.3
         # 응답 길이·비용 상한
         max-tokens: 500
+      embedding:
+#        model: text-embedding-3-small
+        model: text-embedding-ada-002
 
 jev:
   enabled: ${JEV_ENABLED:false}
