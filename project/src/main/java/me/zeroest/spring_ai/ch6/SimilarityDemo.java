@@ -9,7 +9,7 @@ import java.util.Map;
 
 /**
  * 데모 (1) 임베딩 유사도
- *
+ * <p>
  * 교안 10장의 "고양이 / 강아지 / 동물 / 자동차" 예시를 실제 수치로 확인한다.
  * 슬라이드의 예시값(0.86 / 0.79 / 0.21)과 비교하며
  * "절대값이 아니라 순위와 격차가 의미 있다"는 감각을 잡는 것이 목적.
@@ -56,7 +56,9 @@ public class SimilarityDemo {
                 """);
     }
 
-    /** 코사인 유사도 = (A dot B) / (|A| * |B|) */
+    /**
+     * 코사인 유사도 = (A dot B) / (|A| * |B|)
+     */
     static double cosineSimilarity(float[] a, float[] b) {
         double dot = 0, na = 0, nb = 0;
         for (int i = 0; i < a.length; i++) {
