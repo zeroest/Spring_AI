@@ -30,6 +30,17 @@ dependencies {
 	implementation 'org.springframework.ai:spring-ai-starter-model-openai'
 	// Spring AI Vector Store API / SimpleVectorStore
 	implementation 'org.springframework.ai:spring-ai-vector-store'
+	// PG Vector Store
+	implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
+	// Vector Store Advisor
+	implementation 'org.springframework.ai:spring-ai-vector-store-advisor'
+	// PDF Document Reader
+	implementation 'org.springframework.ai:spring-ai-pdf-document-reader'
+
+	// JDBC
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	// PG Driver
+	runtimeOnly 'org.postgresql:postgresql'
 
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
