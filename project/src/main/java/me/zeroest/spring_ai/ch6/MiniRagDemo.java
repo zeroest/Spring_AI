@@ -44,13 +44,14 @@ public class MiniRagDemo {
 
         this.vectorStore = SimpleVectorStore.builder(embeddingModel).build();
 
-        load();
+        // TODO 테스트전 load() 주석을 풀고 진행한다
+//        load();
     }
 
-    public void run() {
+    public String run(String question) {
         log.info("=== 데모 (3) 미니 RAG (SimpleVectorStore) ===\n");
 
-        String question = "연차 휴가는 며칠이고 언제까지 사용해야 하나요?";
+//        String question = "연차 휴가는 며칠이고 언제까지 사용해야 하나요?";
 
         // ---------- 2. 검색 ----------
         log.info("[2/3] 유사도 검색 (LLM 호출 전 - 근거 확인)");
@@ -100,6 +101,8 @@ public class MiniRagDemo {
                   - RAG 미적용: 일반론에 그치거나 사실과 다를 수 있다 (환각)
                   - 이 대비가 RAG의 존재 이유다.
                 """);
+
+        return withRag;
     }
 
     private static String preview(String text) {

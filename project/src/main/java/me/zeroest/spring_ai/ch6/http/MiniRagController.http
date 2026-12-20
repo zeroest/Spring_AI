@@ -1,2 +1,8 @@
 ### miniRag
 GET {{host}}/api/s06/mini-rag
+
+### miniRag
+GET {{host}}/api/s06/mini-rag?question=1년에 연차는 몇개까지 사용가능한지, 언제 만료되는지, 마지막으로 가산 연차 구조는 어떻게 되나요?
+
+### miniRag
+GET {{host}}/api/s06/mini-rag?question=사내 교육비 지원은

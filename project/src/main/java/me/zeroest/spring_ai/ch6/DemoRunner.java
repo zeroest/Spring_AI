@@ -33,7 +33,7 @@ public class DemoRunner implements ApplicationRunner {
         switch (demo) {
             case "similarity" -> similarityDemo.run();
             case "chunking"   -> chunkingDemo.run();
-            case "minirag"    -> miniRagDemo.run();
+            case "minirag"    -> miniRagDemo.run("연차 휴가는 며칠이고 언제까지 사용해야 하나요?");
             default -> {
                 log.info("알 수 없는 데모: " + demo);
                 log.info("사용 가능: similarity | chunking | minirag");
