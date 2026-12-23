@@ -1,5 +1,5 @@
 
-# ETC Word
+# Word
 
 **Lost in the middle**
 
@@ -54,3 +54,7 @@
 **TF-IDF (Term Frequency–Inverse Document Frequency)**
 
 여러 문서로 이루어진 코퍼스 안에서 특정 단어가 해당 문서에 얼마나 중요한지 수치화하는 가중치 지표
+
+**분류성능평가지표 - Precision(정밀도), Recall(재현율) and Accuracy(정확도)**
+
+https://sumniya.tistory.com/26

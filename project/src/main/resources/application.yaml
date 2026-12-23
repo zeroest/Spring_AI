@@ -27,6 +27,11 @@ spring:
         index-type: HNSW
         distance-type: cosine_distance
 
+# 실습용 청킹 파라미터 (Section 8에서 이 값을 실험으로 조정한다)
+rag:
+  chunk-size: 500
+  top-k: 4
+
 jev:
   enabled: ${JEV_ENABLED:false}
   api-key: ${TYPESAFE_KEY}

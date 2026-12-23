@@ -1,0 +1,30 @@
+### ingest
+POST {{host}}/api/rag/ingest
+
+### ingestPdf
+POST {{host}}/api/rag/ingestPdf
+
+### search
+GET {{host}}/api/rag/search?
+    q=연차는 며칠까지 쓸 수 있나요?
+    &topK=2
+    &source=company-policy.txt
+
+### search
+GET {{host}}/api/rag/search
+
+### ask
+GET {{host}}/api/rag/ask?
+    q=연차는 며칠까지 쓸 수 있나요?
+
+### ask
+GET {{host}}/api/rag/ask?
+    q=계약 금액은 얼마인가요?
+
+### ask-norag
+GET {{host}}/api/rag/ask-norag?
+    q=연차는 며칠까지 쓸 수 있나요?
+
+### ask-norag
+GET {{host}}/api/rag/ask-norag?
+    q=계약 금액은 얼마인가요?

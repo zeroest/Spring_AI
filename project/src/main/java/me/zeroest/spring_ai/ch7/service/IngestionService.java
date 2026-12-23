@@ -39,31 +39,59 @@ public class IngestionService {
         this.chunkSize = chunkSize;
     }
 
-    /** 기본 샘플 문서 적재 */
+    /**
+     * 기본 샘플 문서 적재
+     */
     public IngestResult ingestSample() {
         // 1) 로딩 : 파일 1개 = Document 1개
+        TextReader reader = new TextReader(policyDoc);
 
         // 메타데이터 설계 (교안 10장) - 적재 시점에 넣지 않으면 검색 시점에 쓸 수 없다
-
+        reader.getCustomMetadata().putAll(Map.of(
+                "source", "company-policy.txt",
+                "category", "인사규정",
+                "department", "인사팀",
+                "updated", "2025-11-01"
+        ));
+        List<Document> docs = reader.get();
 
         // 2) 청킹
-
+        List<Document> chunks = split(docs);
 
         // 3) 임베딩 + 저장 (add() 내부에서 EmbeddingModel 호출)
-
+        vectorStore.add(chunks);
 
         log.info("적재 완료: 원본 {}건 -> 청크 {}건 (chunkSize={})",
                 docs.size(), chunks.size(), chunkSize);
         return new IngestResult(docs.size(), chunks.size(), chunkSize);
     }
 
-    /** PDF 적재 - 페이지 단위 Document + page 메타데이터 자동 부여 */
+    /**
+     * PDF 적재 - 페이지 단위 Document + page 메타데이터 자동 부여
+     */
     public IngestResult ingestPdf() {
+        PagePdfDocumentReader reader = new PagePdfDocumentReader(
+                contractDoc,
+                PdfDocumentReaderConfig.builder()
+                        .withPagesPerDocument(1)
+                        .build()
+        );
+        List<Document> docs = reader.get();
 
+        // 추출 품질 검수 (교안 10장) - 스캔본 PDF는 텍스트가 비어 조용히 실패한다
+        long emptyPages = docs.stream()
+                .filter(d -> d.getText() == null || d.getText().isBlank())
+                .count();
+        if (emptyPages > 0) {
+            log.warn("경고: 텍스트가 비어 있는 페이지 {}건 - 스캔본 PDF일 수 있습니다 (OCR 필요)", emptyPages);
+        }
 
-//        log.info("PDF 적재 완료: {} - 페이지 {}건 -> 청크 {}건", "sample-contract.pdf", docs.size(), chunks.size());
-//        return new IngestResult(docs.size(), chunks.size(), chunkSize);
-        return null;
+        docs.forEach(d -> d.getMetadata().put("source", "sample-contract.pdf"));
+        List<Document> chunks = split(docs);
+        vectorStore.add(chunks);
+
+        log.info("PDF 적재 완료: {} - 페이지 {}건 -> 청크 {}건", "sample-contract.pdf", docs.size(), chunks.size());
+        return new IngestResult(docs.size(), chunks.size(), chunkSize);
     }
 
     private List<Document> split(List<Document> docs) {
@@ -78,5 +106,6 @@ public class IngestionService {
         return splitter.apply(docs);   // 메타데이터는 청크에 자동 승계된다
     }
 
-    public record IngestResult(int documents, int chunks, int chunkSize) {}
+    public record IngestResult(int documents, int chunks, int chunkSize) {
+    }
 }
